@@ -1,1 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Tarea 8 | Creación de una VPC · MCS Cloud Command Center</title>
+
+<style>
+:root{
+    --bg:#040914;
+    --panel:#091321;
+    --panel2:#0d1a2b;
+    --aws:#ff9900;
+    --cyan:#00e5ff;
+    --green:#39ff88;
+    --purple:#b77cff;
+    --red:#ff5570;
+    --yellow:#ffd166;
+    --text:#eaf6ff;
+    --muted:#8fa9bd;
+    --border:#19364d;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:
+        radial-gradient(circle at 15% 10%,rgba(0,229,255,.08),transparent 30%),
+        radial-gradient(circle at 85% 20%,rgba(255,153,0,.07),transparent 30%),
+        radial-gradient(circle at 50% 80%,rgba(183,124,255,.05),transparent 35%),
+        var(--bg);
+    color:var(--text);
+    line-height:1.65;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background-image:
+        linear-gradient(rgba(0,229,255,.022) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,229,255,.022) 1px,transparent 1px);
+    background-size:35px 35px;
+    mask-image:linear-gradient(to bottom,black,transparent);
+}
+
+/* HERO */
+
+header{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:60px 20px;
+    border-bottom:1px solid var(--border);
+}
+
+.hero{
+    max-width:1050px;
+}
+
+.badge{
+    display:inline-block;
+    border:1px solid var(--aws);
+    color:var(--aws);
+    padding:7px 18px;
+    border-radius:50px;
+    font-family:Consolas,monospace;
+    font-size:.82rem;
+    letter-spacing:2px;
+    margin-bottom:22px;
+    box-shadow:0 0 22px rgba(255,153,0,.12);
+}
+
+h1{
+    font-size:clamp(2.8rem,7vw,5.8rem);
+    line-height:.95;
+    letter-spacing:-4px;
+    margin:0;
+}
+
+h1 span{
+    color:var(--aws);
+}
+
+.subtitle{
+    color:var(--cyan);
+    font-family:Consolas,monospace;
+    margin-top:22px;
+    font-size:1.1rem;
+    letter-spacing:1px;
+}
+
+.hero p{
+    max-width:800px;
+    margin:25px auto;
+    color:var(--muted);
+    font-size:1.08rem;
+}
+
+.status{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-top:30px;
+}
+
+.status span{
+    background:rgba(9,19,33,.75);
+    border:1px solid var(--border);
+    padding:8px 14px;
+    border-radius:8px;
+    font-family:Consolas,monospace;
+    font-size:.82rem;
+}
+
+/* GENERAL */
+
+main{
+    max-width:1180px;
+    margin:auto;
+    padding:75px 20px 120px;
+}
+
+section{
+    margin-bottom:95px;
+}
+
+.section-tag{
+    color:var(--cyan);
+    font-family:Consolas,monospace;
+    letter-spacing:2px;
+    font-size:.78rem;
+}
+
+h2{
+    font-size:2rem;
+    margin:6px 0 25px;
+}
+
+h3{
+    color:var(--aws);
+}
+
+p{
+    color:#c4d5e2;
+}
+
+code{
+    color:var(--cyan);
+    font-family:Consolas,monospace;
+}
+
+/* CARDS */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+}
+
+.card{
+    background:linear-gradient(
+        145deg,
+        rgba(14,26,44,.95),
+        rgba(6,13,24,.96)
+    );
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:24px;
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    border-color:var(--cyan);
+    box-shadow:0 15px 40px rgba(0,229,255,.06);
+}
+
+.card .number{
+    color:var(--cyan);
+    font-family:Consolas,monospace;
+    font-size:.78rem;
+}
+
+.card strong{
+    display:block;
+    margin:7px 0;
+    font-size:1.08rem;
+}
+
+.card p{
+    color:var(--muted);
+    margin:0;
+}
+
+/* ARCHITECTURE */
+
+.architecture{
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:30px;
+    background:rgba(5,12,22,.75);
+}
+
+.region{
+    border:1px solid var(--aws);
+    border-radius:18px;
+    padding:25px;
+    text-align:center;
+    position:relative;
+}
+
+.region-title{
+    color:var(--aws);
+    font-family:Consolas,monospace;
+    font-size:1.2rem;
+    font-weight:bold;
+}
+
+.az-container{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:20px;
+    margin-top:25px;
+}
+
+.az{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:25px 15px;
+}
+
+.az strong{
+    display:block;
+    color:var(--cyan);
+    font-size:1.15rem;
+}
+
+.az .ip{
+    color:var(--green);
+    font-family:Consolas,monospace;
+    margin-top:8px;
+}
+
+.connection{
+    color:var(--green);
+    font-size:2.2rem;
+    animation:pulse 1.8s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{opacity:.4;}
+    50%{opacity:1;}
+}
+
+/* EVIDENCE */
+
+.evidence{
+    margin:30px 0 55px;
+    background:#060d17;
+    border:1px solid var(--border);
+    border-radius:18px;
+    overflow:hidden;
+}
+
+.evidence img{
+    display:block;
+    width:100%;
+    height:auto;
+    border-bottom:1px solid var(--border);
+}
+
+.evidence-text{
+    padding:20px 24px;
+}
+
+.evidence-text strong{
+    color:var(--cyan);
+}
+
+.evidence-text p{
+    margin:6px 0 0;
+    color:var(--muted);
+}
+
+/* TABLE */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--panel);
+    border-radius:14px;
+    overflow:hidden;
+    margin:25px 0;
+}
+
+th,td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+}
+
+th{
+    background:#08111e;
+    color:var(--aws);
+}
+
+tr:last-child td{
+    border-bottom:none;
+}
+
+/* INFO BOXES */
+
+.info,
+.warning,
+.success,
+.exam{
+    padding:21px 23px;
+    border-radius:14px;
+    margin:25px 0;
+}
+
+.info{
+    border:1px solid rgba(0,229,255,.4);
+    background:rgba(0,229,255,.045);
+}
+
+.warning{
+    border:1px solid rgba(255,85,112,.5);
+    background:rgba(255,85,112,.055);
+}
+
+.success{
+    border:1px solid rgba(57,255,136,.45);
+    background:rgba(57,255,136,.05);
+}
+
+.exam{
+    border:1px solid rgba(183,124,255,.55);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(183,124,255,.08),
+            rgba(0,229,255,.035)
+        );
+}
+
+.exam h3{
+    margin-top:0;
+    color:var(--purple);
+}
+
+/* TERMINAL */
+
+.terminal{
+    background:#010407;
+    border:1px solid #18384e;
+    border-radius:14px;
+    overflow:hidden;
+    font-family:Consolas,monospace;
+    margin:25px 0;
+}
+
+.terminal-top{
+    background:#0c1721;
+    padding:10px 15px;
+    color:var(--muted);
+}
+
+.terminal-body{
+    padding:20px;
+    color:#8dffb5;
+    white-space:pre-wrap;
+    overflow-x:auto;
+}
+
+/* CODE */
+
+.code{
+    background:#02060b;
+    border:1px solid #16364c;
+    border-left:4px solid var(--cyan);
+    border-radius:10px;
+    padding:18px;
+    font-family:Consolas,monospace;
+    color:#bdf7ff;
+    overflow-x:auto;
+    margin:18px 0;
+}
+
+/* COMPARE */
+
+.compare{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.compare-box{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:25px;
+}
+
+.compare-box h3{
+    margin-top:0;
+}
+
+.highlight{
+    color:var(--green);
+    font-weight:bold;
+}
+
+.bad{
+    color:var(--red);
+    font-weight:bold;
+}
+
+/* FLOW */
+
+.flow{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin:30px 0;
+}
+
+.flow-node{
+    padding:15px 20px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    border-radius:12px;
+    text-align:center;
+}
+
+.flow-arrow{
+    color:var(--aws);
+    font-size:1.8rem;
+}
+
+/* TIMELINE */
+
+.timeline{
+    margin-left:15px;
+    border-left:1px solid var(--border);
+    padding-left:30px;
+}
+
+.timeline-item{
+    position:relative;
+    margin-bottom:30px;
+}
+
+.timeline-item::before{
+    content:"";
+    position:absolute;
+    left:-36px;
+    top:8px;
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 12px var(--cyan);
+}
+
+/* FOOTER */
+
+footer{
+    border-top:1px solid var(--border);
+    padding:40px 20px;
+    text-align:center;
+    color:var(--muted);
+    font-family:Consolas,monospace;
+}
+
+@media(max-width:800px){
+
+    .az-container{
+        grid-template-columns:1fr;
+    }
+
+    .connection{
+        transform:rotate(90deg);
+    }
+
+    .compare{
+        grid-template-columns:1fr;
+    }
+
+    h1{
+        letter-spacing:-1px;
+    }
+}
+</style>
+<style>header{min-height:55vh}.pending-shot{padding:36px 22px;border:1px dashed var(--cyan);border-radius:12px;background:var(--panel2);text-align:center}.pending-shot img{display:none;width:100%;height:auto}.pending-shot:has(img.loaded) .placeholder{display:none}.pending-shot img.loaded{display:block}nav{display:flex;gap:16px;flex-wrap:wrap}a{color:var(--cyan)}.shot{scroll-margin-top:20px}.filename{overflow-wrap:anywhere}table{width:100%}@media print{header{min-height:0}body{background:white;color:black}.pending-shot{break-inside:avoid}a{color:inherit}}</style></head>
+
+<body><header><div class="hero"><div class="badge">MCS CLOUD COMMAND CENTER // AWS LAB</div><h1>TAREA <span>08</span></h1><div class="subtitle">VPC · SUBREDES · RUTAS · INTERNET GATEWAY · NAT · WEB</div><p>Tarea 2 del enunciado Creación de una VPC. Red propia en dos zonas de disponibilidad y despliegue de un servidor web.</p><div class="status"><span>PRÁCTICA PENDIENTE</span><span>32 CAPTURAS PREVISTAS</span><span>75–100 MINUTOS</span></div></div></header><main>
+<section><div class="section-tag">01 // ANÁLISIS</div><h2>Objetivos y orden de trabajo</h2><p>Crear lab-vpc con el asistente VPC y más en us-east-1, inicialmente con una zona, una subred pública y otra privada. Añadir una segunda pareja en us-east-1b, asociar sus tablas y lanzar Servidor Web en public2.</p><p>Puntuación del enunciado: VPC 2,25; subredes 2; rutas 2,5; grupo web 1; servidor 1,75; limpieza con coste 0,5. Total: 10 puntos.</p><div class="info">Documento preparado antes de realizar la tarea. Los identificadores, direcciones y estados finales se completarán con los resultados reales. No se han creado recursos desde esta página.</div><p>Tiempo orientativo: VPC 15–20 min; subredes y rutas 25–30 min; grupo y web 20–30 min; limpieza 15–20 min. La creación y eliminación de la NAT pueden tardar varios minutos.</p><a href="nube.html">Volver a Nube</a></section>
+<section><div class="section-tag">02 // RED PREVISTA</div><h2>Direcciones y zonas</h2><table><tr><th>Recurso</th><th>Zona</th><th>CIDR</th><th>Salida de internet</th></tr><tr><td>lab-vpc</td><td>us-east-1</td><td>10.0.0.0/16</td><td>Según las tablas de sus subredes</td></tr><tr><td>lab-subnet-public1-us-east-1a</td><td>us-east-1a</td><td>10.0.0.0/24</td><td>Internet Gateway</td></tr><tr><td>lab-subnet-private1-us-east-1a</td><td>us-east-1a</td><td>10.0.1.0/24</td><td>NAT</td></tr><tr><td>lab-subnet-public2</td><td>us-east-1b</td><td>10.0.2.0/24</td><td>Internet Gateway</td></tr><tr><td>lab-subnet-private2</td><td>us-east-1b</td><td>10.0.3.0/24</td><td>NAT de la primera zona</td></tr></table><h3>Qué hace cada componente</h3><p>La VPC contiene la red. Cada subred pertenece a una zona. La tabla pública dirige 0.0.0.0/0 al Internet Gateway; la privada lo dirige a la NAT, que permite conexiones salientes desde recursos privados. Ambas tablas conservan la ruta local de la VPC.</p><p>Nombrar una subred pública no basta: su tabla debe tener la ruta a internet. El servidor también necesita IPv4 pública y el permiso HTTP. Las dos zonas permiten distribuir recursos, pero este ejercicio utiliza una sola NAT en la primera zona, no una NAT por zona.</p><p>El grupo solicitado permite HTTP TCP 80 desde cualquier IPv4 y se crea en lab-vpc. La tarea no solicita conexión SSH: el servidor se configura mediante datos de usuario.</p></section>
+<section><div class="section-tag">03 // SERVIDOR WEB</div><h2>Configuración prevista</h2><p>Nombre Servidor Web; Amazon Linux; t3.micro; clave vockey; disco 8 GiB gp3. En red: lab-vpc, lab-subnet-public2, IP pública habilitada y grupo existente Grupo de Seguridad Web.</p><h3>Datos de usuario del enunciado</h3><pre class="code">#!/bin/bash
+# Instalar Apache y PHP
+dnf install -y httpd wget php mariadb105-server
+
+# Descargar una web de ejemplo
+wget https://aws-tc-largeobjects.s3.us-west-2.amazonaws.com/CUR-TF-100-ACCLFO-2/2-lab2-vpc/s3/lab-app.zip
+unzip lab-app.zip -d /var/www/html/
+
+# Iniciar el servidor web
+chkconfig httpd on
+service httpd start</pre><p>Se conserva el script facilitado. Se ejecuta durante el primer arranque y la web puede tardar en estar disponible. Si la imagen no incluye unzip, será necesario añadirlo a la instalación de paquetes. Cualquier ajuste se documentará al comprobar el resultado.</p><p>La comprobación se hará mediante http://IP_PUBLICA; la dirección se obtendrá del resumen real de la instancia.</p></section>
+<section><div class="section-tag">04 // EVIDENCIAS</div><h2>32 capturas previstas</h2><p>Guardar en media/ con extensión .PNG. En la guía se indicará solo el nombre, sin carpeta ni extensión. Los marcadores se sustituirán al disponer de las imágenes.</p><article class='shot' id='captura-1'><h3>Captura 1 de 32 — VPC y m&#225;s</h3><p><strong>Crear la VPC &#183; 2,25 puntos</strong></p><p>En VPC de Norte de Virginia, abrir Crear VPC y seleccionar VPC y m&#225;s.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>VPC y m&#225;s</p></div><img src='media/nube8-01-vpc-mas.PNG' alt='VPC y m&#225;s' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-01-vpc-mas</figcaption></figure></article><article class='shot' id='captura-2'><h3>Captura 2 de 32 — Nombres autom&#225;ticos</h3><p><strong>Crear la VPC</strong></p><p>Mantener la generaci&#243;n autom&#225;tica y cambiar project por lab.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Nombres autom&#225;ticos</p></div><img src='media/nube8-02-prefijo-lab.PNG' alt='Nombres autom&#225;ticos' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-02-prefijo-lab</figcaption></figure></article><article class='shot' id='captura-3'><h3>Captura 3 de 32 — Configuraci&#243;n general</h3><p><strong>Crear la VPC</strong></p><p>Mostrar CIDR 10.0.0.0/16, sin IPv6, tenencia predeterminada, una AZ en us-east-1a, una subred p&#250;blica y una privada.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Configuraci&#243;n general</p></div><img src='media/nube8-03-configuracion.PNG' alt='Configuraci&#243;n general' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-03-configuracion</figcaption></figure></article><article class='shot' id='captura-4'><h3>Captura 4 de 32 — CIDR de las primeras subredes</h3><p><strong>Crear la VPC</strong></p><p>Personalizar la p&#250;blica en us-east-1a a 10.0.0.0/24 y la privada a 10.0.1.0/24.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>CIDR de las primeras subredes</p></div><img src='media/nube8-04-cidr-subredes.PNG' alt='CIDR de las primeras subredes' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-04-cidr-subredes</figcaption></figure></article><article class='shot' id='captura-5'><h3>Captura 5 de 32 — NAT y DNS</h3><p><strong>Crear la VPC</strong></p><p>Seleccionar NAT zonal en una AZ, ning&#250;n punto de enlace y ambas opciones DNS activadas.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>NAT y DNS</p></div><img src='media/nube8-05-nat-dns.PNG' alt='NAT y DNS' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-05-nat-dns</figcaption></figure></article><article class='shot' id='captura-6'><h3>Captura 6 de 32 — Vista previa</h3><p><strong>Crear la VPC</strong></p><p>Mostrar c&#243;mo se conectar&#225;n la VPC, las primeras subredes, sus tablas y las puertas de enlace.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Vista previa</p></div><img src='media/nube8-06-vista-previa.PNG' alt='Vista previa' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-06-vista-previa</figcaption></figure></article><article class='shot' id='captura-7'><h3>Captura 7 de 32 — Creaci&#243;n de recursos</h3><p><strong>Crear la VPC</strong></p><p>Crear VPC, desplegar Detalles y esperar a que finalice correctamente, incluida la NAT.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Creaci&#243;n de recursos</p></div><img src='media/nube8-07-creacion.PNG' alt='Creaci&#243;n de recursos' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-07-creacion</figcaption></figure></article><article class='shot' id='captura-8'><h3>Captura 8 de 32 — Mapa de recursos inicial</h3><p><strong>Crear la VPC</strong></p><p>Abrir Ver VPC y la pesta&#241;a Mapa de recursos de lab-vpc.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Mapa de recursos inicial</p></div><img src='media/nube8-08-mapa-inicial.PNG' alt='Mapa de recursos inicial' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-08-mapa-inicial</figcaption></figure></article><article class='shot' id='captura-9'><h3>Captura 9 de 32 — Seleccionar lab-vpc</h3><p><strong>Subredes adicionales &#183; 2 puntos</strong></p><p>Abrir Crear subred y seleccionar lab-vpc; mostrar su identificador real.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Seleccionar lab-vpc</p></div><img src='media/nube8-09-vpc-subred.PNG' alt='Seleccionar lab-vpc' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-09-vpc-subred</figcaption></figure></article><article class='shot' id='captura-10'><h3>Captura 10 de 32 — Configurar la segunda p&#250;blica</h3><p><strong>Subredes adicionales</strong></p><p>Nombre lab-subnet-public2, zona us-east-1b y CIDR 10.0.2.0/24 dentro de 10.0.0.0/16.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Configurar la segunda p&#250;blica</p></div><img src='media/nube8-10-public2-config.PNG' alt='Configurar la segunda p&#250;blica' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-10-public2-config</figcaption></figure></article><article class='shot' id='captura-11'><h3>Captura 11 de 32 — Creaci&#243;n de public2</h3><p><strong>Subredes adicionales</strong></p><p>Mostrar el mensaje de confirmaci&#243;n de creaci&#243;n de la segunda subred p&#250;blica.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Creaci&#243;n de public2</p></div><img src='media/nube8-11-public2-creada.PNG' alt='Creaci&#243;n de public2' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-11-public2-creada</figcaption></figure></article><article class='shot' id='captura-12'><h3>Captura 12 de 32 — Configurar la segunda privada</h3><p><strong>Subredes adicionales</strong></p><p>Nombre lab-subnet-private2, zona us-east-1b y CIDR 10.0.3.0/24. Crear la subred despu&#233;s de capturar el formulario.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Configurar la segunda privada</p></div><img src='media/nube8-12-private2-config.PNG' alt='Configurar la segunda privada' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-12-private2-config</figcaption></figure></article><article class='shot' id='captura-13'><h3>Captura 13 de 32 — Las cuatro subredes</h3><p><strong>Subredes adicionales</strong></p><p>Filtrar el listado por lab-vpc y mostrar las cuatro subredes con sus CIDR y zonas.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Las cuatro subredes</p></div><img src='media/nube8-13-cuatro-subredes.PNG' alt='Las cuatro subredes' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-13-cuatro-subredes</figcaption></figure></article><article class='shot' id='captura-14'><h3>Captura 14 de 32 — Seleccionar la tabla privada</h3><p><strong>Tablas de enrutamiento &#183; 2,5 puntos</strong></p><p>En Tablas de enrutamiento seleccionar lab-rtb-private1-us-east-1a.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Seleccionar la tabla privada</p></div><img src='media/nube8-14-tabla-privada.PNG' alt='Seleccionar la tabla privada' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-14-tabla-privada</figcaption></figure></article><article class='shot' id='captura-15'><h3>Captura 15 de 32 — Rutas de la tabla privada</h3><p><strong>Tablas de enrutamiento</strong></p><p>Mostrar la ruta local 10.0.0.0/16 y 0.0.0.0/0 hacia la puerta NAT real.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Rutas de la tabla privada</p></div><img src='media/nube8-15-rutas-privadas.PNG' alt='Rutas de la tabla privada' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-15-rutas-privadas</figcaption></figure></article><article class='shot' id='captura-16'><h3>Captura 16 de 32 — Editar asociaciones privadas</h3><p><strong>Tablas de enrutamiento</strong></p><p>Abrir Asociaciones de subredes y Editar. Mantener private1 y marcar tambi&#233;n lab-subnet-private2.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Editar asociaciones privadas</p></div><img src='media/nube8-16-asociar-privadas.PNG' alt='Editar asociaciones privadas' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-16-asociar-privadas</figcaption></figure></article><article class='shot' id='captura-17'><h3>Captura 17 de 32 — Dos privadas asociadas</h3><p><strong>Tablas de enrutamiento</strong></p><p>Guardar y mostrar ambas subredes privadas asociadas expl&#237;citamente a la misma tabla.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Dos privadas asociadas</p></div><img src='media/nube8-17-privadas-asociadas.PNG' alt='Dos privadas asociadas' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-17-privadas-asociadas</figcaption></figure></article><article class='shot' id='captura-18'><h3>Captura 18 de 32 — Tabla p&#250;blica y sus rutas</h3><p><strong>Tablas de enrutamiento</strong></p><p>Seleccionar lab-rtb-public y mostrar la ruta local y 0.0.0.0/0 hacia la puerta de enlace de internet.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Tabla p&#250;blica y sus rutas</p></div><img src='media/nube8-18-rutas-publicas.PNG' alt='Tabla p&#250;blica y sus rutas' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-18-rutas-publicas</figcaption></figure></article><article class='shot' id='captura-19'><h3>Captura 19 de 32 — Editar asociaciones p&#250;blicas</h3><p><strong>Tablas de enrutamiento</strong></p><p>Mantener public1 y marcar lab-subnet-public2 en Editar asociaciones.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Editar asociaciones p&#250;blicas</p></div><img src='media/nube8-19-asociar-publicas.PNG' alt='Editar asociaciones p&#250;blicas' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-19-asociar-publicas</figcaption></figure></article><article class='shot' id='captura-20'><h3>Captura 20 de 32 — Dos p&#250;blicas asociadas</h3><p><strong>Tablas de enrutamiento</strong></p><p>Guardar y mostrar ambas subredes p&#250;blicas asociadas expl&#237;citamente a lab-rtb-public.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Dos p&#250;blicas asociadas</p></div><img src='media/nube8-20-publicas-asociadas.PNG' alt='Dos p&#250;blicas asociadas' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-20-publicas-asociadas</figcaption></figure></article><article class='shot' id='captura-21'><h3>Captura 21 de 32 — Crear el grupo web</h3><p><strong>Grupo de seguridad &#183; 1 punto</strong></p><p>Nombre Grupo de Seguridad Web, descripci&#243;n Acceso HTTP, VPC lab-vpc y regla HTTP desde Anywhere-IPv4.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Crear el grupo web</p></div><img src='media/nube8-21-grupo-web-config.PNG' alt='Crear el grupo web' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-21-grupo-web-config</figcaption></figure></article><article class='shot' id='captura-22'><h3>Captura 22 de 32 — Grupo y regla HTTP</h3><p><strong>Grupo de seguridad</strong></p><p>Tras crearlo, mostrar su VPC real y HTTP TCP 80 desde 0.0.0.0/0.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Grupo y regla HTTP</p></div><img src='media/nube8-22-grupo-web-regla.PNG' alt='Grupo y regla HTTP' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-22-grupo-web-regla</figcaption></figure></article><article class='shot' id='captura-23'><h3>Captura 23 de 32 — Configuraci&#243;n del servidor</h3><p><strong>Servidor web &#183; 1,75 puntos</strong></p><p>Nombre Servidor Web, Amazon Linux, t3.micro, clave vockey y disco 8 GiB gp3. Si no cabe todo, guardar una captura adicional con sufijo b.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Configuraci&#243;n del servidor</p></div><img src='media/nube8-23-ec2-config.PNG' alt='Configuraci&#243;n del servidor' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-23-ec2-config</figcaption></figure></article><article class='shot' id='captura-24'><h3>Captura 24 de 32 — Red dentro de lab-vpc</h3><p><strong>Servidor web</strong></p><p>Seleccionar lab-vpc, lab-subnet-public2, IP p&#250;blica habilitada y grupo existente Grupo de Seguridad Web.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Red dentro de lab-vpc</p></div><img src='media/nube8-24-ec2-red.PNG' alt='Red dentro de lab-vpc' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-24-ec2-red</figcaption></figure></article><article class='shot' id='captura-25'><h3>Captura 25 de 32 — Script de datos de usuario</h3><p><strong>Servidor web</strong></p><p>En Detalles avanzados, introducir el script del enunciado. Mostrar su contenido y lanzar la instancia.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Script de datos de usuario</p></div><img src='media/nube8-25-datos-usuario.PNG' alt='Script de datos de usuario' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-25-datos-usuario</figcaption></figure></article><article class='shot' id='captura-26'><h3>Captura 26 de 32 — Instancia en ejecuci&#243;n</h3><p><strong>Servidor web</strong></p><p>Mostrar el listado con Servidor Web en ejecuci&#243;n; registrar InstanceId e IP p&#250;blica reales.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Instancia en ejecuci&#243;n</p></div><img src='media/nube8-26-instancia-running.PNG' alt='Instancia en ejecuci&#243;n' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-26-instancia-running</figcaption></figure></article><article class='shot' id='captura-27'><h3>Captura 27 de 32 — Comprobaci&#243;n de la web</h3><p><strong>Servidor web</strong></p><p>Abrir http://IP_PUBLICA y mostrar la aplicaci&#243;n con la direcci&#243;n visible. Esperar al arranque y al script si a&#250;n no responde.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Comprobaci&#243;n de la web</p></div><img src='media/nube8-27-web.PNG' alt='Comprobaci&#243;n de la web' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-27-web</figcaption></figure></article><article class='shot' id='captura-28'><h3>Captura 28 de 32 — Terminar Servidor Web</h3><p><strong>Eliminar recursos con coste &#183; 0,5 puntos</strong></p><p>Terminar exclusivamente la instancia de esta tarea y mostrarla en estado Terminada.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Terminar Servidor Web</p></div><img src='media/nube8-28-instancia-terminada.PNG' alt='Terminar Servidor Web' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-28-instancia-terminada</figcaption></figure></article><article class='shot' id='captura-29'><h3>Captura 29 de 32 — Eliminar la NAT</h3><p><strong>Eliminar recursos con coste</strong></p><p>Eliminar la NAT propia de lab-vpc y esperar hasta Deleted. Registrar antes qu&#233; IP el&#225;stica utiliza.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Eliminar la NAT</p></div><img src='media/nube8-29-nat-deleted.PNG' alt='Eliminar la NAT' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-29-nat-deleted</figcaption></figure></article><article class='shot' id='captura-30'><h3>Captura 30 de 32 — Liberar la IP el&#225;stica</h3><p><strong>Eliminar recursos con coste</strong></p><p>Cuando la NAT est&#233; eliminada, liberar solo su IP el&#225;stica. Mostrar el listado vac&#237;o si no hay otras direcciones; no eliminar direcciones ajenas para vaciarlo.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Liberar la IP el&#225;stica</p></div><img src='media/nube8-30-ip-elastica-liberada.PNG' alt='Liberar la IP el&#225;stica' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-30-ip-elastica-liberada</figcaption></figure></article><article class='shot' id='captura-31'><h3>Captura 31 de 32 — Eliminar el resto de la red propia</h3><p><strong>Limpieza adicional</strong></p><p>Atendiendo a la instrucci&#243;n general de borrar los recursos creados, eliminar lab-vpc y sus dependencias propias restantes mediante la consola. Verificar que ya no aparece.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Eliminar el resto de la red propia</p></div><img src='media/nube8-31-vpc-eliminada.PNG' alt='Eliminar el resto de la red propia' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-31-vpc-eliminada</figcaption></figure></article><article class='shot' id='captura-32'><h3>Captura 32 de 32 — Finalizar el laboratorio</h3><p><strong>Cierre</strong></p><p>Finalizar Academy tras revisar las evidencias y la limpieza.</p><figure class='pending-shot'><div class='placeholder'><strong>EVIDENCIA PENDIENTE</strong><p>Finalizar el laboratorio</p></div><img src='media/nube8-32-laboratorio.PNG' alt='Finalizar el laboratorio' onload='this.classList.add(&quot;loaded&quot;)'><figcaption>nube8-32-laboratorio</figcaption></figure></article></section><section><div class="section-tag">05 // CIERRE</div><h2>Orden de limpieza y entrega</h2><p>Terminar Servidor Web; eliminar la NAT y esperar a Deleted; liberar la IP elástica que utilizaba. Revisar después los recursos propios restantes y eliminar la VPC creada con sus dependencias, sin afectar a la VPC predeterminada ni a recursos de otras tareas. Finalizar el laboratorio.</p><p>El documento original solicita realizar la actividad en ese fichero, documentarla, exportarla a PDF y entregarla en Aules. La entrega será posterior a la revisión. El índice nube.html se actualizará cuando nube8 esté terminada.</p><a href="nube7.html">Tarea 7 · AWS CLI</a> · <a href="nube.html">Volver a Nube</a></section></main><footer>MCS CLOUD COMMAND CENTER · TAREA 08 · CREACIÓN DE UNA VPC · PRÁCTICA PENDIENTE</footer></body></html>
