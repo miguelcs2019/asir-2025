@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actividad 07 · Funciones, procedimientos y parámetros</title>
+<style>
+:root{--bg:#080e20;--panel:#101b32;--text:#f4f5fc;--muted:#b0bdd3;--blue:#2458a6;--grana:#a42650;--gold:#edc66e;--line:#ffffff20}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:radial-gradient(ellipse at 85% 0,#711c4533,transparent 45%),radial-gradient(ellipse at 0 30%,#2458a633,transparent 40%),var(--bg);color:var(--text);font:16px/1.65 'Segoe UI',Arial,sans-serif}a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:6px}main,.top,footer{width:min(1180px,90%);margin:auto}.top{padding:26px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}.back{color:var(--muted);text-decoration:none;font-size:14px}.brand{font-weight:800;letter-spacing:2px;font-size:12px}.brand i{display:inline-block;width:9px;height:18px;background:var(--blue);box-shadow:9px 0 var(--grana);margin-right:18px;vertical-align:middle}.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:36px;padding:58px 46px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(115deg,#14264aee,#15172bee);border-bottom:4px solid var(--grana)}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:800;text-transform:uppercase}h1{font-size:clamp(42px,6vw,76px);letter-spacing:-3px;line-height:1.02;margin:20px 0}h1 span{color:#a9c9ff}.lead{color:var(--muted);max-width:520px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}.tags span,.pill{border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:12px;color:var(--muted)}.pitch{position:relative;height:275px;border:1px solid #8aabdb42;border-radius:12px;background:repeating-linear-gradient(90deg,#2458a60c 0 49px,#2458a61c 50px 100px);overflow:hidden}.pitch:before{content:'';position:absolute;inset:15px;border:1px solid #8aabdb38}.pitch:after{content:'';position:absolute;left:50%;top:15px;bottom:15px;border-left:1px solid #8aabdb38}.connections{position:absolute;width:100%;height:100%;inset:0}.node{position:absolute;z-index:1;padding:10px 14px;background:#102343;border:1px solid #5286d3;border-radius:9px;font:12px/1.6 Consolas,monospace;box-shadow:0 10px 24px #0004}.node b{display:block;color:var(--gold);font-size:13px}.node small{color:#bbcae3}.n1{left:7%;top:25px}.n2{right:7%;top:90px;border-color:#b94a72;background:#34192f}.n3{left:12%;bottom:22px}.diagram-caption{font-size:11px;color:var(--muted);letter-spacing:1px;text-align:right;margin-top:10px}.overview{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:15px;overflow:hidden;margin:24px 0 42px}.stat{padding:18px 24px;background:#10192d}.stat strong{color:var(--gold);font-size:25px;margin-right:10px}.stat span{color:var(--muted);font-size:13px}.nav{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 40px}.nav a{text-decoration:none;padding:10px 18px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#121c31}.nav a:hover{border-color:var(--gold)}.section-label{font-size:12px;color:var(--muted);letter-spacing:3px;text-transform:uppercase}.unit{margin:0 0 38px;padding:28px;border:1px solid var(--line);border-radius:18px;background:#10192de6}.unit-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:25px}.unit-num{flex-shrink:0;display:grid;place-items:center;width:55px;height:55px;border:1px solid #4774b7;background:#1a3761;border-radius:12px;color:#c8dcff;font-weight:800;font-size:21px}.unit:nth-of-type(even) .unit-num{background:#491c35;border-color:#a44167;color:#ffd7e4}h2{font-size:clamp(21px,3vw,28px);line-height:1.3;margin:4px 0 8px}.unit-head p{margin:0;color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.activity{position:relative;padding:22px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(130deg,#1b2b46,#151b30);min-height:165px}.activity-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.activity-no{font:700 25px Consolas,monospace;color:#96bfff}.status{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#c3ccdb;border:1px solid #ffffff24;padding:3px 7px;border-radius:5px}h3{font-size:16px;margin:16px 0 5px}.activity p{font-size:13px;color:var(--muted);margin:0}.unit-note{color:var(--muted);font-size:12px;margin:20px 0 0}.exam{border:1px solid #edc66e66;border-radius:18px;background:linear-gradient(120deg,#302a22,#171c2d);padding:30px;margin:44px 0}.exam h2{color:var(--gold);letter-spacing:1px}.exam p{color:#d0d3dd;max-width:800px}.exam-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}.exam-grid div{padding:15px;border-left:2px solid var(--gold);background:#ffffff05}.exam-grid strong{display:block;font-size:14px}.exam-grid span{font-size:13px;color:var(--muted)}details{border-top:1px solid var(--line);padding:20px 0;margin:25px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--muted);font-size:14px}footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:12px}@media(max-width:850px){.hero{grid-template-columns:1fr;padding:35px}.hero-art{max-width:480px;width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exam-grid{grid-template-columns:1fr}}@media(max-width:540px){.top{align-items:flex-start}.brand{font-size:10px}.hero{padding:26px 22px}h1{letter-spacing:-2px}.grid{grid-template-columns:1fr}.unit{padding:20px}.unit-head{gap:12px}.unit-num{width:42px;height:42px;font-size:17px}.overview{grid-template-columns:1fr}.stat{padding:10px 20px}.pitch{height:250px}.node{font-size:10px;padding:8px}.exam{padding:22px}footer{flex-direction:column}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+figure{margin:24px 0;padding:15px;border:1px solid var(--line);border-radius:12px;background:#080e20}figure img{display:block;max-width:100%;height:auto;margin:auto}figcaption{color:var(--muted);font-size:13px;margin-top:12px}.capture-name{display:block;color:var(--gold);overflow-wrap:anywhere;margin:8px 0}.pending{padding:24px;border:1px dashed #edc66e66;color:var(--muted);text-align:center}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--gold)}code{overflow-wrap:anywhere}li{margin:8px 0}.unit p{color:var(--muted)}@media print{body{background:white;color:black}.top,.nav{display:none}.unit,.hero,.exam,figure{background:white;color:black;break-inside:avoid}.unit p,figcaption,.lead{color:#333}.pending{color:#333}h1 span{color:#2458a6}}pre{overflow-x:auto;white-space:pre;padding:20px;background:#080e20;border:1px solid var(--line);border-radius:10px;color:#d4e4ff} .scroll-table{overflow-x:auto} .capture-help{color:var(--muted);font-size:12px} .planned{color:#edc66e}nav.plan a{margin:5px;display:inline-block} pre{font-size:13px;line-height:1.6} .unit{scroll-margin-top:20px}</style>
+</head>
+<body><header class="top"><a class="back" href="bases-datos.html">← Bases de Datos</a><span class="brand"><i aria-hidden="true"></i>CAMP DE DADES</span></header><main><section class="hero" style="grid-template-columns:1fr"><div><span class="eyebrow">Tema 3 · Actividad 07</span><h1>PROGRAMAR.<br><span>REUTILIZAR.</span></h1><h2>Funciones, procedimientos y parámetros</h2><div class="tags"><span>Plantilla · pendiente de realizar</span><span>13 capturas previstas</span><span>MySQL 8 · academia_programacion</span></div></div></section><section class="unit" style="margin-top:28px"><h2>Punto de partida</h2><p>Entorno Ubuntu y MySQL de las prácticas anteriores. El código siguiente es una propuesta para ejecutar y verificar paso a paso. No acredita todavía resultados reales. Mantendremos academia_segura intacta y conservaremos academia_programacion entre las actividades 7, 8 y 9.</p><p>En SSH usamos sudo mysql; los bloques SQL se pegan completos en el cliente de MySQL. Un error esperado se ejecuta por separado de su consulta posterior. No ejecutar todos los bloques de una vez: algunos casos provocan errores deliberados o modifican datos de laboratorio.</p><p>Tiempo real: pendiente de registrar. Las rutas de imagen están preparadas para media y extensión .PNG; cada captura se nombrará durante la práctica sin ruta ni extensión.</p></section><nav class="nav plan" aria-label="Apartados"><a href="#paso1">01 · Estado y preparación</a><a href="#paso2">02 · Base y datos del laboratorio</a><a href="#paso3">03 · Procedimiento sin parámetros</a><a href="#paso4">04 · Parámetro IN</a><a href="#paso5">05 · Parámetros OUT</a><a href="#paso6">06 · Función e inventario</a><a href="#paso7">07 · Final: ocupación de los cursos</a><a href="#paso8">08 · Final: verificación independiente de ocupación</a><a href="#paso9">09 · Final: matrículas por estado</a><a href="#paso10">10 · Final: resumen de alumno</a><a href="#paso11">11 · Final: comprobar resumen de alumno</a><a href="#paso12">12 · Final: función plazas_libres</a><a href="#paso13">13 · Final: contraste y definición</a></nav><section class="unit" id="paso1"><span class="eyebrow">Captura 1 de 13</span><h2>Estado y preparación</h2><p>Desde SSH comprobamos MySQL y si ya existe la base. No eliminaremos una base existente sin revisar su contenido. Este bloque mezcla terminal y SQL: se ejecutará de forma guiada.</p><pre><code>systemctl is-active mysql
+mysql --version
+sudo mysql
+SHOW DATABASES LIKE &#x27;academia_programacion&#x27;;</code></pre><figure><img src="media/a07-01-estado.PNG" alt="Estado y preparación" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="pending" hidden>Captura pendiente de incorporar</div><figcaption>Estado y preparación<code class="capture-name">media/a07-01-estado.PNG</code></figcaption></figure><p class="planned"><strong>Resultado real:</strong> pendiente de ejecutar y comprobar.</p></section><section class="unit" id="paso2"><span class="eyebrow">Captura 2 de 13</span><h2>Base y datos del laboratorio</h2><p>Solo si la base no existe. Se preparan tablas y datos propios del Tema 3; academia_segura no se modifica.</p><pre><code>CREATE DATABASE academia_programacion CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE academia_programacion;
+CREATE TABLE alumno (
+ expediente INT PRIMARY KEY,
+ nombre VARCHAR(60) NOT NULL,
+ correo VARCHAR(120) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+CREATE TABLE curso (
+ codigo VARCHAR(10) PRIMARY KEY,
+ titulo VARCHAR(100) NOT NULL,
+ plazas INT NOT NULL,
+ CONSTRAINT chk_plazas CHECK (plazas &gt;= 0)
+) ENGINE=InnoDB;
+CREATE TABLE matricula (
+ id_matricula INT AUTO_INCREMENT PRIMARY KEY,
+ expediente INT NOT NULL,
+ codigo_curso VARCHAR(10) NOT NULL,
+ fecha DATE NOT NULL,
+ estado ENUM(&#x27;solicitada&#x27;,&#x27;confirmada&#x27;,&#x27;anulada&#x27;,&#x27;finalizada&#x27;) NOT NULL,
+ calificacion DECIMAL(4,2) NULL,
+ CONSTRAINT uq_matricula UNIQUE (expediente,codigo_curso),
+ CONSTRAINT fk_matricula_alumno FOREIGN KEY (expediente) REFERENCES alumno(expediente),
+ CONSTRAINT fk_matricula_curso FOREIGN KEY (codigo_curso) REFERENCES curso(codigo),
+ CONSTRAINT chk_calificacion CHECK (calificacion IS NULL OR calificacion BETWEEN 0 AND 10)
+) ENGINE=InnoDB;
+INSERT INTO alumno VALUES
+ (1001,&#x27;Ana Torres&#x27;,&#x27;ana@aula.local&#x27;),
+ (1002,&#x27;Luis Soler&#x27;,&#x27;luis@aula.local&#x27;),
+ (1003,&#x27;Marta Navarro&#x27;,&#x27;marta@aula.local&#x27;);
+INSERT INTO curso VALUES
+ (&#x27;BD01&#x27;,&#x27;Administración de MySQL&#x27;,3),
+ (&#x27;LIN01&#x27;,&#x27;Linux para servidores&#x27;,2),
+ (&#x27;RED01&#x27;,&#x27;Servicios de red&#x27;,4);
+INSERT INTO matricula (expediente,codigo_curso,fecha,estado,calificacion) VALUES
+ (1001,&#x27;BD01&#x27;,CURRENT_DATE,&#x27;finalizada&#x27;,8.50),
+ (1002,&#x27;BD01&#x27;,CURRENT_DATE,&#x27;confirmada&#x27;,NULL),
+ (1001,&#x27;LIN01&#x27;,CURRENT_DATE,&#x27;finalizada&#x27;,7.00);
+SHOW TABLES;
+SELECT * FROM alumno;
+SELECT * FROM curso;
+SELECT * FROM matricula;</code></pre><figure><img src="media/a07-02-laboratorio.PNG" alt="Base y datos del laboratorio" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="pending" hidden>Captura pendiente de incorporar</div><figcaption>Base y datos del laboratorio<code class="capture-name">media/a07-02-laboratorio.PNG</code></figcaption></figure><p class="planned"><strong>Resultado real:</strong> pendiente de ejecutar y comprobar.</p></section><section class="unit" id="paso3"><span class="eyebrow">Captura 3 de 13</span><h2>Procedimiento sin parámetros</h2><p>DELIMITER permite que los puntos y coma internos no terminen la definición antes de tiempo. Capturar CALL y definición.</p><pre><code>USE academia_programacion;
+DROP PROCEDURE IF EXISTS listar_cursos;
+DELIMITER //
+CREATE PROCEDURE listar_cursos()
+BEGIN
+ SELECT codigo,titulo,plazas FROM curso ORDER BY codigo;
+END //
+DELIMITER ;
+CALL listar_cursos();
+SHOW CREATE PROCEDURE listar_cursos\G</code></pre><figure><img src="media/a07-03-procedimiento.PNG" alt="Procedimiento sin parámetros" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="pending" hidden>Captura pendiente de incorporar</div><figcaption>Procedimiento sin parámetros<code class="capture-name">media/a07-03-procedimiento.PNG</code></figcaption></figure><p class="planned"><strong>Resultado real:</strong> pendiente de ejecutar y comprobar.</p></section><section class="unit" id="paso4"><span class="eyebrow">Captura 4 de 13</span><h2>Parámetro IN</h2><p>El expediente recibido filtra la consulta. 1001 debe tener dos matrículas, 1003 existe sin matrículas y 9999 no existe: ambos últimos producen cero filas, sin error propio en este ejemplo.</p><pre><code>DROP PROCEDURE IF EXISTS listar_matriculas_alumno;
+DELIMITER //
+CREATE PROCEDURE listar_matriculas_alumno(IN p_expediente INT)
+BEGIN
+ SELECT m.id_matricula,c.codigo,c.titulo,m.estado,m.calificacion
+ FROM matricula m JOIN curso c ON c.codigo=m.codigo_curso
+ WHERE m.expediente=p_expediente ORDER BY c.codigo;
+END //
+DELIMITER ;
+CALL listar_matriculas_alumno(1001);
+CALL listar_matriculas_alumno(1003);
+CALL listar_matriculas_alumno(9999);</code></pre><figure><img src="media/a07-04-parametro-in.PNG" alt="Parámetro IN" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="pending" hidden>Captura pendiente de incorporar</div><figcaption>Parámetro IN<code class="capture-name">media/a07-04-parametro-in.PNG</code></figcaption></figure><p class="planned"><strong>Resultado real:</strong> pendiente de ejecutar y comprobar.</p></section><section class="unit" id="paso5"><span class="eyebrow">Captura 5 de 13</span><h2>Parámetros OUT</h2><p>AVG ignora calificaciones NULL. COALESCE devuelve 0 si no hay ninguna nota; el total cuenta todas las matrículas del curso.</p><pre><code>DROP PROCEDURE IF EXISTS resumen_curso;
+DELIMITER //
+CREATE PROCEDURE resumen_curso(IN p_codigo VARCHAR(10),OUT p_total INT,OUT p_media DECIMAL(4,2))
+BEGIN
+ SELECT COUNT(*),COALESCE(AVG(calificacion),0) INTO p_total,p_media
+ FROM matricula WHERE codigo_curso=p_codigo;
+END //
+DELIMITER ;
+CALL resumen_curso(&#x27;BD01&#x27;,@total,@media);
+SELECT @total AS total,@media AS media;
+CALL resumen_curso(&#x27;RED01&#x27;,@total,@media);
+SELECT @total AS total,@media AS media;</code></pre><figure><img src="media/a07-05-parametros-out.PNG" alt="Parámetros OUT" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="pending" hidden>Captura pendiente de incorporar</div><figcaption>Parámetros OUT<code class="capture-name">media/a07-05-parametros-out.PNG</code></figcaption></figure><p class="planned"><strong>Resultado real:</strong> pendiente de ejecutar y comprobar.</p></section><section class="unit" id="paso6"><span class="eyebrow">Captura 6 de 13</span><h2>Función e inventario</h2><p>Una función devuelve un valor utilizable dentro de SELECT. Si aparece un error de permisos de creación o binary logging, se analizará antes de cambiar ajustes globales.</p><pre><code>DROP FUNCTION IF EXISTS numero_matriculas;
+DELIMITER //
+CREATE FUNCTION numero_matriculas(p_codigo VARCHAR(10)) RETURNS INT
+READS SQL DATA
+BEGIN
+ DECLARE v_total INT;
+ SELECT COUNT(*) INTO v_total FROM matricula WHERE codigo_curso=p_codigo;
+ RETURN v_total;
+END //
+DELIMITER ;
+SELECT numero_matriculas(&#x27;BD01&#x27;) AS total_bd01;
+SELECT codigo,titulo,numero_matriculas(codigo) AS matriculas FROM curso ORDER BY codigo;
+SHOW PROCEDURE STATUS WHERE Db=&#x27;academia_programacion&#x27;;
+SHOW FUNCTION STATUS WHERE Db=&#x27;academia_programacion&#x27;;
+SELECT ROUTINE_NAME,ROUTINE_TYPE,DATA_TYPE FROM information_schema.ROUTINES
+WHERE ROUTINE_SCHEMA=&#x27;academia_programacion&#x27;;</code></pre><figure><img src="media/a07-06-funcion-inventario.PNG" alt="Función e inventario" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="pending" hidden>Captura pendiente de incorporar</div><figcaption>Función e inventario<code class="capture-name">media/a07-06-funcion-inventario.PNG</code></figcaption></figure><p class="planned"><strong>Resultado real:</strong> pendiente de ejecutar y comprobar.</p></section><section class="unit" id="paso7"><span class="eyebrow">Captura 7 de 13</span><h2>Final: ocupación de los cursos</h2><p>Para esta actividad solo cuentan las matrículas confirmadas. LEFT JOIN conserva cursos sin confirmadas y COUNT(m.id_matricula) evita contar la fila vacía del JOIN.</p><pre><code>DROP PROCEDURE IF EXISTS listar_ocupacion_cursos;
+DELIMITER //
+CREATE PROCEDURE listar_ocupacion_cursos()
+BEGIN
+ SELECT c.codigo,c.titulo,c.plazas,
+ COUNT(m.id_matricula) AS confirmadas,
+ c.plazas-COUNT(m.id_matricula) AS libres
+ FROM curso c LEFT JOIN matricula m
+ ON m.codigo_curso=c.codigo AND m.estado=&#x27;confirmada&#x27;
+ GROUP BY c.codigo,c.titulo,c.plazas ORDER BY c.codigo;
+END //
+DELIMITER ;
+CALL listar_ocupacion_cursos();</code></pre><figure><img src="media/a07-07-ocupacion.PNG" alt="Final: ocupación de los cursos" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="pending" hidden>Captura pendiente de incorporar</div><figcaption>Final: ocupación de los cursos<code class="capture-name">media/a07-07-ocupacion.PNG</code></figcaption></figure><p class="planned"><strong>Resultado real:</strong> pendiente de ejecutar y comprobar.</p></section><section class="unit" id="paso8"><span class="eyebrow">Captura 8 de 13</span><h2>Final: verificación independiente de ocupación</h2><p>BD01 es el caso con confirmadas y RED01 el caso sin matrículas. No se requieren cambios artificiales para probar el caso vacío.</p><pre><code>SELECT c.codigo,c.plazas,
+ (SELECT COUNT(*) FROM matricula m WHERE m.codigo_curso=c.codigo AND m.estado=&#x27;confirmada&#x27;) AS confirmadas,
+ c.plazas-(SELECT COUNT(*) FROM matricula m WHERE m.codigo_curso=c.codigo AND m.estado=&#x27;confirmada&#x27;) AS libres
+FROM curso c ORDER BY c.codigo;</code></pre><figure><img src="media/a07-08-ocupacion-comprobacion.PNG" alt="Final: verificación independiente de ocupación" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="pending" hidden>Captura pendiente de incorporar</div><figcaption>Final: verificación independiente de ocupación<code class="capture-name">media/a07-08-ocupacion-comprobacion.PNG</code></figcaption></figure><p class="planned"><strong>Resultado real:</strong> pendiente de ejecutar y comprobar.</p></section><section class="unit" id="paso9"><span class="eyebrow">Captura 9 de 13</span><h2>Final: matrículas por estado</h2><p>El parámetro se usa realmente en WHERE. El estado anulada servirá como caso vacío en los datos iniciales.</p><pre><code>DROP PROCEDURE IF EXISTS listar_matriculas_estado;
+DELIMITER //
+CREATE PROCEDURE listar_matriculas_estado(IN p_estado VARCHAR(20))
+BEGIN
+ SELECT a.expediente,a.nombre,c.codigo,c.titulo,m.fecha,m.calificacion
+ FROM matricula m JOIN alumno a ON a.expediente=m.expediente
+ JOIN curso c ON c.codigo=m.codigo_curso
+ WHERE m.estado=p_estado ORDER BY m.id_matricula;
+END //
+DELIMITER ;
+CALL listar_matriculas_estado(&#x27;confirmada&#x27;);
+CALL listar_matriculas_estado(&#x27;finalizada&#x27;);
+CALL listar_matriculas_estado(&#x27;anulada&#x27;);
+SELECT estado,COUNT(*) AS total FROM matricula GROUP BY estado;</code></pre><figure><img src="media/a07-09-estado-matriculas.PNG" alt="Final: matrículas por estado" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="pending" hidden>Captura pendiente de incorporar</div><figcaption>Final: matrículas por estado<code class="capture-name">media/a07-09-estado-matriculas.PNG</code></figcaption></figure><p class="planned"><strong>Resultado real:</strong> pendiente de ejecutar y comprobar.</p></section><section class="unit" id="paso10"><span class="eyebrow">Captura 10 de 13</span><h2>Final: resumen de alumno</h2><p>Se decide devolver media 0 cuando no hay notas, siguiendo el ejemplo guiado. Se explica que es una decisión de presentación: 0 no equivale a una nota real ni distingue falta de notas de media cero.</p><pre><code>DROP PROCEDURE IF EXISTS resumen_alumno;
+DELIMITER //
+CREATE PROCEDURE resumen_alumno(IN p_expediente INT,OUT p_numero INT,OUT p_media DECIMAL(4,2))
+BEGIN
+ SELECT COUNT(*),COALESCE(AVG(calificacion),0) INTO p_numero,p_media
+ FROM matricula WHERE expediente=p_expediente;
+END //
+DELIMITER ;
+CALL resumen_alumno(1001,@numero,@media);
+SELECT @numero AS numero,@media AS media;
+CALL resumen_alumno(1003,@numero,@media);
+SELECT @numero AS numero,@media AS media;</code></pre><figure><img src="media/a07-10-resumen-alumno.PNG" alt="Final: resumen de alumno" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="pending" hidden>Captura pendiente de incorporar</div><figcaption>Final: resumen de alumno<code class="capture-name">media/a07-10-resumen-alumno.PNG</code></figcaption></figure><p class="planned"><strong>Resultado real:</strong> pendiente de ejecutar y comprobar.</p></section><section class="unit" id="paso11"><span class="eyebrow">Captura 11 de 13</span><h2>Final: comprobar resumen de alumno</h2><p>Consulta independiente que contrasta cantidad y media para alumnos con y sin matrículas.</p><pre><code>SELECT a.expediente,COUNT(m.id_matricula) AS numero,
+ COALESCE(AVG(m.calificacion),0) AS media
+FROM alumno a LEFT JOIN matricula m ON m.expediente=a.expediente
+WHERE a.expediente IN (1001,1003)
+GROUP BY a.expediente ORDER BY a.expediente;</code></pre><figure><img src="media/a07-11-resumen-comprobacion.PNG" alt="Final: comprobar resumen de alumno" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="pending" hidden>Captura pendiente de incorporar</div><figcaption>Final: comprobar resumen de alumno<code class="capture-name">media/a07-11-resumen-comprobacion.PNG</code></figcaption></figure><p class="planned"><strong>Resultado real:</strong> pendiente de ejecutar y comprobar.</p></section><section class="unit" id="paso12"><span class="eyebrow">Captura 12 de 13</span><h2>Final: función plazas_libres</h2><p>Se cuentan solo confirmadas para mantener el criterio de ocupación de este tutorial. Un código inexistente devuelve NULL, porque no existe un curso del que calcular plazas.</p><pre><code>DROP FUNCTION IF EXISTS plazas_libres;
+DELIMITER //
+CREATE FUNCTION plazas_libres(p_codigo VARCHAR(10)) RETURNS INT
+READS SQL DATA
+BEGIN
+ DECLARE v_plazas INT;
+ DECLARE v_ocupadas INT;
+ SELECT MAX(plazas) INTO v_plazas FROM curso WHERE codigo=p_codigo;
+ IF v_plazas IS NULL THEN RETURN NULL; END IF;
+ SELECT COUNT(*) INTO v_ocupadas FROM matricula
+ WHERE codigo_curso=p_codigo AND estado=&#x27;confirmada&#x27;;
+ RETURN v_plazas-v_ocupadas;
+END //
+DELIMITER ;
+SELECT codigo,titulo,plazas_libres(codigo) AS disponibles FROM curso ORDER BY codigo;
+SELECT plazas_libres(&#x27;RED01&#x27;) AS sin_matriculas,plazas_libres(&#x27;XXX&#x27;) AS curso_inexistente;</code></pre><figure><img src="media/a07-12-plazas-libres.PNG" alt="Final: función plazas_libres" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="pending" hidden>Captura pendiente de incorporar</div><figcaption>Final: función plazas_libres<code class="capture-name">media/a07-12-plazas-libres.PNG</code></figcaption></figure><p class="planned"><strong>Resultado real:</strong> pendiente de ejecutar y comprobar.</p></section><section class="unit" id="paso13"><span class="eyebrow">Captura 13 de 13</span><h2>Final: contraste y definición</h2><p>La consulta independiente debe coincidir con la función. Las rutinas guiadas y finales se conservan para las próximas actividades.</p><pre><code>SELECT c.codigo,c.plazas,
+ c.plazas-(SELECT COUNT(*) FROM matricula m
+ WHERE m.codigo_curso=c.codigo AND m.estado=&#x27;confirmada&#x27;) AS disponibles
+FROM curso c ORDER BY c.codigo;
+SHOW CREATE FUNCTION plazas_libres\G
+SHOW CREATE PROCEDURE resumen_alumno\G</code></pre><figure><img src="media/a07-13-revision-final.PNG" alt="Final: contraste y definición" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="pending" hidden>Captura pendiente de incorporar</div><figcaption>Final: contraste y definición<code class="capture-name">media/a07-13-revision-final.PNG</code></figcaption></figure><p class="planned"><strong>Resultado real:</strong> pendiente de ejecutar y comprobar.</p></section><section class="unit"><h2>Conclusión prevista: función y procedimiento</h2><p>Una función devuelve un valor mediante RETURN y puede utilizarse dentro de SELECT.<br>Un procedimiento se invoca mediante CALL.<br>Puede recibir parámetros IN y devolver información mediante OUT o conjuntos de resultados.<br>DELIMITER permite escribir sus bloques sin terminar la definición en cada punto y coma.<br>Las consultas independientes permiten comprobar sus cálculos.<br>En ambos casos deben probarse entradas normales y casos vacíos o límite.</p><p>Esta conclusión se revisará al terminar con los resultados reales de la práctica.</p></section><section class="exam" id="exam"><span class="eyebrow">Preparación del examen</span><h2>EXAM MODE</h2><div class="scroll-table"><table><thead><tr><th>Concepto</th><th>Qué recordar</th></tr></thead><tbody><tr><td>PROCEDURE / FUNCTION</td><td>CALL ejecuta un procedimiento, que puede producir resultados y parámetros OUT. Una función devuelve un valor mediante RETURN y se usa en expresiones SQL.</td></tr><tr><td>DELIMITER</td><td>Es una instrucción del cliente para delimitar definiciones con puntos y coma internos; se restablece a ; al terminar.</td></tr><tr><td>IN / OUT</td><td>IN recibe datos; OUT devuelve valores al llamador. Las variables @numero y @media pertenecen a la sesión.</td></tr><tr><td>BEGIN / END y DECLARE</td><td>Delimitan el bloque compuesto. Las variables locales se declaran al inicio y se usan dentro del bloque.</td></tr><tr><td>SELECT INTO</td><td>Asigna resultados a variables o parámetros; debe respetar el número de columnas y variables.</td></tr><tr><td>COUNT / AVG / COALESCE</td><td>COUNT(*) cuenta filas; AVG ignora NULL; COALESCE devuelve el primer valor no NULL.</td></tr><tr><td>LEFT JOIN y filtros</td><td>El filtro de confirmadas se coloca en ON para conservar cursos sin coincidencias.</td></tr><tr><td>Rutinas e inventario</td><td>SHOW CREATE PROCEDURE/FUNCTION muestra definiciones. information_schema.ROUTINES permite consultar metadatos.</td></tr><tr><td>READS SQL DATA</td><td>Declara que la rutina consulta datos SQL. No indica que el resultado sea constante frente a cambios de las tablas.</td></tr></tbody></table></div></section><section class="unit"><h2>Entrega y cierre</h2><p>Se preparará el archivo SQL ordenado con sentencias de preparación, DROP IF EXISTS de las rutinas propias, creación, llamadas y comprobaciones. El documento pide un SQL y un PDF breve y especifica la actividad final en T3_Tutorial1_ApellidoNombre.pdf. Se conservarán ambos formatos para cubrir esas indicaciones.</p><p>Estado: pendiente. No eliminar todavía rutinas ni datos. El portal se actualizará al finalizar las tres actividades, según lo acordado.</p></section></main><footer><span>Miguel · ASIX</span><span>Camp de Dades · Actividad 07</span></footer>
+</body>
+</html>
