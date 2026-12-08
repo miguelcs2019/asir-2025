@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unidad 3 · Ejercicio 3 · Scripts en PowerShell</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#07090b;--panel:#101418;--amber:#ffb000;--amber2:#ffd166;--green:#65ff8f;--cyan:#42d9ff;--white:#e8edf0;--muted:#87929a;--border:rgba(255,255,255,.09)}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--bg);color:var(--white);font-family:"Segoe UI",Arial,sans-serif;line-height:1.75}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 12% 10%,rgba(255,176,0,.08),transparent 28%),radial-gradient(circle at 90% 55%,rgba(66,217,255,.07),transparent 32%)}
+.scan{position:fixed;inset:0;z-index:99;pointer-events:none;opacity:.11;background:repeating-linear-gradient(to bottom,transparent 0,transparent 3px,rgba(255,255,255,.025) 4px)}
+header,main,footer{width:92%;max-width:1120px;margin:auto}
+.top{padding:30px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.back{color:var(--muted);text-decoration:none;font:11px Consolas,monospace;letter-spacing:1px}.back:hover{color:var(--amber)}
+.online{color:var(--green);font:10px Consolas,monospace;letter-spacing:2px}
+.eyebrow{margin-top:30px;color:var(--amber);font:11px Consolas,monospace;letter-spacing:3px}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.12;letter-spacing:-1.5px;margin:15px 0 20px;max-width:950px}
+h1 span{color:var(--amber2)}
+.intro{max-width:850px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 35px}.meta span{padding:8px 12px;border:1px solid var(--border);border-radius:5px;font:10px Consolas,monospace;color:var(--cyan)}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 30px}nav a{border:1px solid var(--border);border-radius:5px;padding:7px 12px;color:var(--muted);text-decoration:none;font-size:12px}nav a:hover{color:var(--amber);border-color:var(--amber)}
+.section{margin:20px 0 35px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:linear-gradient(135deg,rgba(17,21,25,.96),rgba(9,12,14,.96))}
+.section-title{padding:22px 26px;border-bottom:1px solid var(--border);display:flex;gap:16px;align-items:center}
+.number{flex-shrink:0;color:var(--amber);font:bold 20px Consolas,monospace;border:1px solid rgba(255,176,0,.2);border-radius:7px;padding:10px}
+h2{font-size:22px;line-height:1.35}.section-title small{display:block;color:var(--muted);font:9px Consolas,monospace;letter-spacing:2px;margin-bottom:5px}
+.content{padding:25px 26px}.content p{margin:0 0 14px;color:#a3aeb5}
+ol,ul{padding-left:23px;margin:15px 0 22px}li{padding-left:4px;margin:7px 0;color:#b9c2c8}
+strong{color:var(--white)}code{font-family:Consolas,"Courier New",monospace;color:var(--cyan);overflow-wrap:anywhere}
+.path{background:#06090b;border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:5px;padding:14px 16px;margin:16px 0;overflow-wrap:anywhere;font-size:12px}
+.note,.expected{padding:15px 18px;margin:18px 0;border:1px solid rgba(255,176,0,.16);border-radius:7px;background:rgba(255,176,0,.035)}
+.note p,.expected p{margin:0}.expected{border-color:rgba(101,255,143,.16);background:rgba(101,255,143,.025)}.expected strong{color:var(--green)}
+.captures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:26px}
+.capture{min-width:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#080c0f}
+.capture-heading{padding:11px 14px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.capture-heading span{color:var(--amber);font:10px Consolas,monospace}.capture-heading code{color:#7d8992;font-size:9px}
+.capture-media{padding:14px}.capture-media img{display:block;width:100%;height:auto;border-radius:4px}.capture .placeholder{display:none}.capture.missing img{display:none}.capture.missing .placeholder{display:flex}.capture.loaded img{display:block}.capture.loaded .placeholder{display:none}
+.placeholder{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;border:1px dashed #2a343b;border-radius:6px}
+.placeholder-icon{font-size:35px;color:#56656f}.placeholder strong{font-size:14px}.placeholder p{font-size:12px;margin:10px 0;color:#76858f}.placeholder small{font:9px Consolas,monospace;color:var(--amber)}
+figcaption{padding:0 14px 15px;font-size:11px;color:#7f8d97}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px;margin:18px 0}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--border)}th{color:var(--amber);font-family:Consolas,monospace}
+a{color:var(--cyan)}.sources{font-size:12px}.sources li{margin:10px 0}
+.terminal{border:1px solid rgba(101,255,143,.16);border-radius:9px;background:#030604;padding:22px;margin:30px 0;color:var(--green);font:11px/1.9 Consolas,monospace}.terminal .prompt{color:var(--amber)}
+footer{padding:25px 0 40px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:15px;color:#65717a;font:9px Consolas,monospace}
+@media(max-width:700px){.captures{grid-template-columns:1fr}.content{padding:20px 17px}.section-title{padding:18px 17px}h2{font-size:19px}.online{letter-spacing:0}.top{align-items:flex-start}footer{flex-direction:column}.placeholder{min-height:180px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="bg"></div><header><div class="top"><a class="back" href="administracio.html">← VOLVER AL PORTAL</a><span class="online">PRÁCTICA DOCUMENTADA</span></div><p class="eyebrow">UNIDAD 3 · EJERCICIO 03</p><h1>Cinco scripts<br><span>para practicar PowerShell</span></h1><p class="intro">Cinco scripts sencillos probados en Windows 11 Pro, con el código, las capturas de funcionamiento y una explicación de cada parte.</p><div class="meta"><span>CLI-W11-01</span><span>14 CAPTURAS</span><span>CÓDIGO → CAPTURA → EXPLICACIÓN</span></div></header><main><section class="section"><div class="section-title"><span class="number">00</span><h2>Preparación</h2></div><div class="content"><p>Los scripts están en C:\Practicas\U3-Actividad3. Usar Windows PowerShell de 64 bits. Para cambiar servicios, abrir como administrador. Se comprobó la sintaxis antes de copiar los archivos al cliente. Después se ejecutaron los cinco scripts y se recogieron las evidencias de sus opciones y validaciones.</p><pre><code>Set-Location C:\Practicas\U3-Actividad3</code></pre><p>Si la ejecución está bloqueada, en esa ventana:</p><pre><code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned</code></pre><p>Responder S a la confirmación. El ajuste desaparece al cerrar la ventana y no prevalece sobre una GPO. Los scripts se prepararon con asistencia y se revisaron paso a paso durante la práctica. El código se incluye completo para poder entenderlo y repetir las pruebas.</p><p><a href="media/u3-actividad3-scripts.zip" download>Descargar scripts y guía</a></p></div></section><section class="section"><div class="section-title"><span class="number">1</span><h2>Comprobar la conexión</h2></div><div class="content"><h3>Código · comprobar_red.ps1</h3><pre><code># Pedir un equipo o una direccion IP.
+$destino = Read-Host &#39;Introduce una IP o nombre de equipo&#39;
+
+# Probar dos respuestas de ping.
+$responde = Test-Connection -ComputerName $destino -Count 2 -Quiet -ErrorAction SilentlyContinue
+
+if ($responde) {
+    Write-Host &quot;El equipo $destino esta accesible en la red.&quot; -ForegroundColor Green
+}
+else {
+    Write-Host &quot;ERROR: No hay respuesta desde $destino.&quot; -ForegroundColor Red
+}
+</code></pre><h3>Capturas de funcionamiento</h3><figure class="capture"><div class="capture-heading"><span>CAPTURA 1 DE 14</span><code>media/u3-act3-01-red-responde.PNG</code></div><div class="capture-media"><img loading="eager" src="media/u3-act3-01-red-responde.PNG" alt="Destino accesible"><div class="placeholder"><strong>Destino accesible</strong><small>IMAGEN NO ENCONTRADA · COMPROBAR RUTA</small></div></div></figure><figure class="capture"><div class="capture-heading"><span>CAPTURA 2 DE 14</span><code>media/u3-act3-02-red-sin-respuesta.PNG</code></div><div class="capture-media"><img loading="eager" src="media/u3-act3-02-red-sin-respuesta.PNG" alt="Destino sin respuesta"><div class="placeholder"><strong>Destino sin respuesta</strong><small>IMAGEN NO ENCONTRADA · COMPROBAR RUTA</small></div></div></figure><h3>Explicación</h3><p>Pregunta una IP o nombre y prueba dos respuestas de ping. Si responde, muestra el mensaje en verde; si no, en rojo. No responder al ping no demuestra por sí solo que el equipo esté apagado: también puede estar filtrado.</p><div class="note"><p><strong>Incidencia resuelta:</strong> al iniciar comprobar_red.ps1, PowerShell bloqueó su ejecución por la política del sistema. Se utilizó RemoteSigned con ámbito Process, se confirmó el cambio y se repitió el comando. El ajuste solo afecta a esa ventana. Clear-Host permite limpiar la pantalla para la captura.</p><p><strong>Resultado:</strong> 192.168.50.10 respondió con el mensaje de equipo accesible. Después se repitió con 192.0.2.1 para probar el caso sin respuesta. Son pruebas de ping, no una comprobación completa de todos los servicios de red.</p></div></div></section><section class="section"><div class="section-title"><span class="number">2</span><h2>Gestionar un servicio</h2></div><div class="content"><h3>Código · gestion_servicio.ps1</h3><pre><code># Ejecutar como administrador para cambiar servicios.
+$nombre = Read-Host &#39;Nombre del servicio (por ejemplo Spooler)&#39;
+$servicio = Get-Service -Name $nombre -ErrorAction SilentlyContinue
+
+if ($null -eq $servicio) {
+    Write-Host &#39;El servicio no existe.&#39; -ForegroundColor Yellow
+    return
+}
+
+Write-Host &quot;Estado actual: $($servicio.Status)&quot;
+Write-Host &#39;1. Iniciar / 2. Detener / 3. Reiniciar&#39;
+$opcion = Read-Host &#39;Elige una opcion&#39;
+
+try {
+    switch ($opcion) {
+        &#39;1&#39; { Start-Service -Name $nombre -ErrorAction Stop }
+        &#39;2&#39; { Stop-Service -Name $nombre -ErrorAction Stop }
+        &#39;3&#39; { Restart-Service -Name $nombre -ErrorAction Stop }
+        default { Write-Host &#39;Opcion no valida.&#39; }
+    }
+}
+catch {
+    Write-Host &quot;No se pudo completar la accion: $($_.Exception.Message)&quot; -ForegroundColor Red
+}
+
+# Consultar de nuevo para mostrar el estado actualizado.
+Get-Service -Name $nombre | Select-Object Name, Status
+</code></pre><h3>Capturas de funcionamiento</h3><figure class="capture"><div class="capture-heading"><span>CAPTURA 3 DE 14</span><code>media/u3-act3-03-gestion-servicio.PNG</code></div><div class="capture-media"><img loading="eager" src="media/u3-act3-03-gestion-servicio.PNG" alt="Gestión de un servicio válido"><div class="placeholder"><strong>Gestión de un servicio válido</strong><small>IMAGEN NO ENCONTRADA · COMPROBAR RUTA</small></div></div></figure><figure class="capture"><div class="capture-heading"><span>CAPTURA 4 DE 14</span><code>media/u3-act3-04-servicio-inexistente.PNG</code></div><div class="capture-media"><img loading="eager" src="media/u3-act3-04-servicio-inexistente.PNG" alt="Servicio inexistente"><div class="placeholder"><strong>Servicio inexistente</strong><small>IMAGEN NO ENCONTRADA · COMPROBAR RUTA</small></div></div></figure><h3>Explicación</h3><p>Busca el servicio antes de actuar. Si no existe, avisa y termina. Si existe, muestra su estado y usa switch para iniciar, detener o reiniciar. Finalmente vuelve a consultar su estado. Ejecutar como administrador; en las pruebas usaremos Spooler y lo devolveremos a su estado inicial.</p><div class="note"><p><strong>Preparación y resultado:</strong> Windows pidió credenciales al abrir PowerShell como administrador. No las solicita ni guarda el script. Se comprobó que Spooler estaba Running y se probó la opción 3, Reiniciar. Se recogió también el aviso de ServicioFalso sin intentar ninguna acción.</p><p>El código contiene las opciones de iniciar y detener; la evidencia recogida del caso válido corresponde al reinicio. No se afirma que se hicieran cambios sobre otros servicios.</p></div></div></section><section class="section"><div class="section-title"><span class="number">3</span><h2>Auditar servicios</h2></div><div class="content"><h3>Código · auditoria_servicios.ps1</h3><pre><code>$nombres = @(&#39;Spooler&#39;, &#39;wuauserv&#39;, &#39;BITS&#39;, &#39;WinRM&#39;, &#39;EventLog&#39;, &#39;ServicioFalso&#39;)
+$activos = 0
+$detenidos = 0
+$inexistentes = 0
+
+foreach ($nombre in $nombres) {
+    $servicio = Get-Service -Name $nombre -ErrorAction SilentlyContinue
+
+    if ($null -eq $servicio) {
+        Write-Host &quot;$nombre : No existe&quot;
+        $inexistentes++
+    }
+    elseif ($servicio.Status -eq &#39;Running&#39;) {
+        Write-Host &quot;$nombre : Running&quot;
+        $activos++
+    }
+    elseif ($servicio.Status -eq &#39;Stopped&#39;) {
+        Write-Host &quot;$nombre : Stopped&quot;
+        $detenidos++
+    }
+    else {
+        # Puede existir un estado temporal, como StartPending.
+        Write-Host &quot;$nombre : $($servicio.Status) (estado temporal)&quot;
+    }
+}
+
+Write-Host &#39;--- RESUMEN ---&#39;
+Write-Host &quot;Activos: $activos&quot;
+Write-Host &quot;Detenidos: $detenidos&quot;
+Write-Host &quot;No existen: $inexistentes&quot;
+</code></pre><h3>Capturas de funcionamiento</h3><figure class="capture"><div class="capture-heading"><span>CAPTURA 5 DE 14</span><code>media/u3-act3-05-auditoria-servicios.PNG</code></div><div class="capture-media"><img loading="eager" src="media/u3-act3-05-auditoria-servicios.PNG" alt="Auditoría y resumen"><div class="placeholder"><strong>Auditoría y resumen</strong><small>IMAGEN NO ENCONTRADA · COMPROBAR RUTA</small></div></div></figure><h3>Explicación</h3><p>Recorre seis nombres, incluido ServicioFalso, y cuenta los activos, detenidos e inexistentes. No modifica nada. Si aparece un estado temporal, lo muestra sin contarlo incorrectamente como activo o detenido.</p><div class="note"><p><strong>Comprobación:</strong> se ejecutó la lista de seis servicios y se mostró el resumen. ServicioFalso se utiliza intencionadamente para comprobar el caso inexistente; no es un error de programación. Los contadores reales se conservan en la captura y pueden variar según el estado de Windows.</p></div></div></section><section class="section"><div class="section-title"><span class="number">4</span><h2>Crear carpetas</h2></div><div class="content"><h3>Código · crear_estructura.ps1</h3><pre><code>$ruta = Read-Host &#39;Ruta base (por ejemplo C:\Practicas\Empresa)&#39;
+
+# Repetir la pregunta hasta recibir un entero entre 1 y 20.
+do {
+    $entrada = Read-Host &#39;Numero de departamentos (1 a 20)&#39;
+    $cantidad = 0
+    $valido = [int]::TryParse($entrada, [ref]$cantidad)
+
+    if (-not $valido -or $cantidad -lt 1 -or $cantidad -gt 20) {
+        Write-Host &#39;Introduce un numero entero entre 1 y 20.&#39;
+    }
+} until ($valido -and $cantidad -ge 1 -and $cantidad -le 20)
+
+try {
+    if (-not (Test-Path -LiteralPath $ruta)) {
+        New-Item -Path $ruta -ItemType Directory -ErrorAction Stop | Out-Null
+    }
+    if (-not (Test-Path -LiteralPath $ruta -PathType Container)) {
+        throw &#39;La ruta base no es una carpeta.&#39;
+    }
+
+    for ($i = 1; $i -le $cantidad; $i++) {
+        $carpeta = Join-Path $ruta &quot;Depto_$i&quot;
+
+        if (Test-Path -LiteralPath $carpeta -PathType Container) {
+            Write-Host &quot;Ya existe: $carpeta&quot;
+        }
+        else {
+            New-Item -Path $carpeta -ItemType Directory -ErrorAction Stop | Out-Null
+            Write-Host &quot;Creada: $carpeta&quot;
+        }
+
+        $archivo = Join-Path $carpeta &#39;leame.txt&#39;
+        if (-not (Test-Path -LiteralPath $archivo)) {
+            New-Item -Path $archivo -ItemType File -ErrorAction Stop | Out-Null
+        }
+    }
+}
+catch {
+    Write-Host &quot;Error: $($_.Exception.Message)&quot; -ForegroundColor Red
+}
+</code></pre><h3>Capturas de funcionamiento</h3><figure class="capture"><div class="capture-heading"><span>CAPTURA 6 DE 14</span><code>media/u3-act3-06-estructura-validacion.PNG</code></div><div class="capture-media"><img loading="eager" src="media/u3-act3-06-estructura-validacion.PNG" alt="Validación y creación de carpetas"><div class="placeholder"><strong>Validación y creación de carpetas</strong><small>IMAGEN NO ENCONTRADA · COMPROBAR RUTA</small></div></div></figure><figure class="capture"><div class="capture-heading"><span>CAPTURA 7 DE 14</span><code>media/u3-act3-07-estructura-existente.PNG</code></div><div class="capture-media"><img loading="eager" src="media/u3-act3-07-estructura-existente.PNG" alt="Carpetas que ya existen"><div class="placeholder"><strong>Carpetas que ya existen</strong><small>IMAGEN NO ENCONTRADA · COMPROBAR RUTA</small></div></div></figure><h3>Explicación</h3><p>Pide una ruta y un entero entre 1 y 20. Si el número no es válido lo vuelve a pedir. for crea las carpetas Depto_1 y siguientes con un leame.txt vacío. Al repetir no sobrescribe los archivos existentes y avisa de las carpetas ya creadas.</p><div class="note"><p><strong>Validaciones probadas:</strong> en C:\\Practicas\\Empresa se introdujo 25 y el script volvió a preguntar. Con 3 se crearon Depto_1, Depto_2 y Depto_3 con sus leame.txt. Al repetir la misma ruta y cantidad, avisó de las carpetas existentes sin borrarlas. El aviso por 25 es una prueba prevista, no una incidencia sin resolver.</p></div></div></section><section class="section"><div class="section-title"><span class="number">5</span><h2>Menú de administración</h2></div><div class="content"><h3>Código · menu_admin.ps1</h3><pre><code>do {
+    Write-Host &#39;&#39;
+    Write-Host &#39;--- MENU DE ADMINISTRACION ---&#39;
+    Write-Host &#39;1. Cinco procesos con mayor tiempo de CPU&#39;
+    Write-Host &#39;2. Espacio libre de los discos locales&#39;
+    Write-Host &#39;3. Buscar archivos por extension&#39;
+    Write-Host &#39;4. Usuarios locales habilitados&#39;
+    Write-Host &#39;5. Salir&#39;
+    $opcion = Read-Host &#39;Elige una opcion&#39;
+
+    switch ($opcion) {
+        &#39;1&#39; {
+            Get-Process | Sort-Object CPU -Descending |
+                Select-Object -First 5 ProcessName, Id, CPU | Format-Table -AutoSize
+        }
+        &#39;2&#39; {
+            # DisplayRoot distingue las unidades de red mapeadas.
+            Get-PSDrive -PSProvider FileSystem |
+                Where-Object { $_.Root -match &#39;^[A-Za-z]:\\$&#39; -and -not $_.DisplayRoot } |
+                Select-Object Name, @{Name=&#39;LibreGB&#39;; Expression={[math]::Round($_.Free / 1GB, 2)}} |
+                Format-Table -AutoSize
+        }
+        &#39;3&#39; {
+            $ruta = Read-Host &#39;Carpeta donde buscar&#39;
+            $extension = Read-Host &#39;Extension (por ejemplo *.txt)&#39;
+
+            if (Test-Path -LiteralPath $ruta -PathType Container) {
+                $archivos = @(Get-ChildItem -LiteralPath $ruta -Filter $extension -File -Recurse -ErrorAction SilentlyContinue)
+                if ($archivos.Count -eq 0) {
+                    Write-Host &#39;No se encontraron archivos.&#39;
+                }
+                else {
+                    $archivos | Select-Object FullName | Format-Table -AutoSize
+                }
+            }
+            else {
+                Write-Host &#39;La carpeta no existe.&#39;
+            }
+        }
+        &#39;4&#39; {
+            Get-LocalUser | Where-Object { $_.Enabled } |
+                Select-Object Name, Enabled | Format-Table -AutoSize
+        }
+        &#39;5&#39; { Write-Host &#39;Saliendo del menu.&#39; }
+        default { Write-Host &#39;Seleccione una opcion valida&#39; }
+    }
+} until ($opcion -eq &#39;5&#39;)
+</code></pre><h3>Capturas de funcionamiento</h3><figure class="capture"><div class="capture-heading"><span>CAPTURA 8 DE 14</span><code>media/u3-act3-08-menu-principal.PNG</code></div><div class="capture-media"><img loading="eager" src="media/u3-act3-08-menu-principal.PNG" alt="Menú principal"><div class="placeholder"><strong>Menú principal</strong><small>IMAGEN NO ENCONTRADA · COMPROBAR RUTA</small></div></div></figure><figure class="capture"><div class="capture-heading"><span>CAPTURA 9 DE 14</span><code>media/u3-act3-09-menu-procesos.PNG</code></div><div class="capture-media"><img loading="eager" src="media/u3-act3-09-menu-procesos.PNG" alt="Cinco procesos por CPU"><div class="placeholder"><strong>Cinco procesos por CPU</strong><small>IMAGEN NO ENCONTRADA · COMPROBAR RUTA</small></div></div></figure><figure class="capture"><div class="capture-heading"><span>CAPTURA 10 DE 14</span><code>media/u3-act3-10-menu-discos.PNG</code></div><div class="capture-media"><img loading="eager" src="media/u3-act3-10-menu-discos.PNG" alt="Espacio libre local"><div class="placeholder"><strong>Espacio libre local</strong><small>IMAGEN NO ENCONTRADA · COMPROBAR RUTA</small></div></div></figure><figure class="capture"><div class="capture-heading"><span>CAPTURA 11 DE 14</span><code>media/u3-act3-11-menu-busqueda.PNG</code></div><div class="capture-media"><img loading="eager" src="media/u3-act3-11-menu-busqueda.PNG" alt="Búsqueda por extensión"><div class="placeholder"><strong>Búsqueda por extensión</strong><small>IMAGEN NO ENCONTRADA · COMPROBAR RUTA</small></div></div></figure><figure class="capture"><div class="capture-heading"><span>CAPTURA 12 DE 14</span><code>media/u3-act3-12-menu-usuarios.PNG</code></div><div class="capture-media"><img loading="eager" src="media/u3-act3-12-menu-usuarios.PNG" alt="Usuarios locales habilitados"><div class="placeholder"><strong>Usuarios locales habilitados</strong><small>IMAGEN NO ENCONTRADA · COMPROBAR RUTA</small></div></div></figure><figure class="capture"><div class="capture-heading"><span>CAPTURA 13 DE 14</span><code>media/u3-act3-13-menu-opcion-invalida.PNG</code></div><div class="capture-media"><img loading="eager" src="media/u3-act3-13-menu-opcion-invalida.PNG" alt="Opción no válida"><div class="placeholder"><strong>Opción no válida</strong><small>IMAGEN NO ENCONTRADA · COMPROBAR RUTA</small></div></div></figure><figure class="capture"><div class="capture-heading"><span>CAPTURA 14 DE 14</span><code>media/u3-act3-14-menu-salir.PNG</code></div><div class="capture-media"><img loading="eager" src="media/u3-act3-14-menu-salir.PNG" alt="Salir del menú"><div class="placeholder"><strong>Salir del menú</strong><small>IMAGEN NO ENCONTRADA · COMPROBAR RUTA</small></div></div></figure><h3>Explicación</h3><p>El menú se repite con do-until hasta elegir 5 y switch ejecuta cada opción. CPU son segundos acumulados. La búsqueda recorre subcarpetas y omite rutas sin permiso. Get-LocalUser consulta usuarios locales de Windows 11, no las cuentas del dominio. Se excluyen del espacio libre las unidades de red.</p><div class="note"><p><strong>Pruebas del menú:</strong> se recorrieron procesos, espacio libre, búsqueda de *.txt en C:\\Practicas\\Empresa y usuarios locales habilitados. Se introdujo 9 para verificar el aviso de opción válida y finalmente 5 para salir al indicador de PowerShell. No se comunicaron otros errores de ejecución.</p></div></div></section><section class="section"><div class="section-title"><span class="number">✓</span><h2>Qué hemos practicado</h2></div><div class="content"><p>Se ha utilizado Read-Host para pedir datos, if para decidir qué mostrar, switch para elegir acciones y foreach, for y do-until para repetir tareas. También se han manejado casos previstos: destino sin respuesta, servicio inexistente, número fuera de rango, carpeta existente y opción de menú incorrecta.</p><p>El bloqueo inicial por la política de ejecución se documenta como incidencia real. Los demás avisos provocados durante las pruebas son comprobaciones del comportamiento del código.</p><p>Las catorce imágenes deben estar en media/ con sus nombres exactos y extensión .PNG. El paquete descargable incluye los cinco archivos .ps1 y la guía de ejecución.</p></div></section></main><footer>ADMINISTRACIÓ · UNIDAD 3 · EJERCICIO 3 · MIGUEL · ASIX 2026/2027</footer><script>document.querySelectorAll(".capture").forEach(function(f){var i=f.querySelector("img");function check(){var ok=i.naturalWidth>0;f.classList.toggle("loaded",ok);f.classList.toggle("missing",!ok);}i.addEventListener("load",check);i.addEventListener("error",check);if(i.complete)check();});</script></body></html>
